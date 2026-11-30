@@ -1,5 +1,9 @@
 # 每日事件工作台 · 循日录
 
+[中文](#中文) | [English](#english)
+
+<a id="中文"></a>
+
 **先把事情全部收集进待办池，再把事件拖到日期里安排每天；计划变化时直接拖来拖去。**
 
 待办池不是普通的完成清单，它是尚未排期的事件集合。你可以先只写下事件名称、不选日期，集中整理完所有事情，再从待办池拖到某一天；也可以跨日期改期、拖回待办池，或在同一天和待办池里调整先后顺序。移动的是同一条事件，不会复制出多份。
@@ -54,3 +58,59 @@ node tests/markup.cjs
 ```
 
 云端构建方法见部署指南。测试通过不代表所有手机硬件都已实测；触屏交互仍应在目标设备上验证。源码包不含依赖安装目录、构建产物和用户数据。
+
+---
+
+## English
+
+### Daily Plan · Xun Ri Lu
+
+Collect everything in an unscheduled task pool, then drag events onto dates to plan your days. Move the same event between dates, return it to the pool, or change its order without creating duplicates.
+
+### Versions
+
+| Version | Getting started | Storage and synchronization |
+| --- | --- | --- |
+| [Standalone HTML](每日事件.html) | Download and open in a modern browser | Local browser storage; manual JSON export/import; no account or automatic device sync |
+| [Cloud source](cloud/) | Deploy the backend, database, and trusted authentication service | Per-user database storage, pending-change cache, and cross-device sync after deployment |
+
+The cloud source retains Sites hosting integration. It is not a ready-to-use authentication service for arbitrary static hosting. **Uploading the repository to GitHub or GitHub Pages does not enable cloud synchronization.** No private deployed site's identity configuration, database, or user events are included.
+
+### Features
+
+- An unscheduled task pool alongside daily plans.
+- Drag to schedule, reschedule, unschedule, or reorder events.
+- Completion checkboxes, event descriptions, colors, reminder markers, calendar navigation, and appearance settings.
+- Mobile layout with both dates and the task pool visible, touch drag handles, and edge scrolling.
+- Seven previous days preloaded, initial positioning at today, and earlier weeks loaded while preserving reading position.
+- JSON import/export, local save-error messages, and multi-window change merging with conflict choices.
+- Additional cloud support for authenticated synchronization, offline drafts, and concurrent revision checks.
+
+### Quick start
+
+1. Download and extract the repository.
+2. Open `每日事件.html`.
+3. Choose “新增事件” (New event); leave its date empty to add it to the pool.
+4. On desktop, drag an event card onto a date. On mobile, use the six-dot handle on the card's right side.
+5. Drag between dates to reschedule, or back to the pool to remove its date.
+6. Check an event to complete it. Use “…” to edit or delete it.
+7. Regularly export a JSON backup from “备份” (Backup).
+
+On mobile, swipe the card body to browse and drag the handle to schedule. Local records belong to the current browser; protect them with backups before clearing browser storage or changing devices. Reminder markers should not be assumed to provide operating-system push notifications.
+
+### Development and documentation
+
+The standalone file needs no dependency installation. The `cloud/` directory contains the cloud frontend/backend, database schema and migrations, build scripts, and dependency lockfile. See the [deployment and recovery guide](docs/部署与恢复.md) for cloud setup.
+
+After installing Node.js, run from the repository root:
+
+```sh
+node tests/local.cjs
+node tests/local-mobile.cjs
+node tests/cloud.cjs
+node tests/markup.cjs
+```
+
+Tests use fictional data; touch interactions should also be checked on target devices. The source package excludes installed dependencies, build output, and user data.
+
+Further documentation, currently in Chinese: [features](docs/功能说明.md), [user guide](docs/使用指南.md), [privacy and backup](docs/隐私与备份.md), and [version history](docs/版本更新.md).
