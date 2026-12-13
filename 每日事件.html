@@ -1018,6 +1018,42 @@ h1{font-size:26px}.topbar{gap:12px}.top-actions{width:100%;display:flex}.top-act
 
 
 .save-status{padding:12px;margin:8px 0;background:#fff6e9;border:1px solid #e5c998;border-radius:12px;font-size:13px}.save-status[hidden]{display:none}.save-status button{margin:6px 4px 0 0;padding:8px;font-size:12px}
+.plan-launch,.plan-sheet button,.plan-file{font:inherit;font-size:14px;cursor:pointer;border:1px solid #d6e0e9;background:#f5f9fd;color:#344c65;font-weight:600;border-radius:12px;padding:9px 13px;min-height:42px;line-height:1.45;white-space:normal}
+.plan-launch{margin:9px 0 4px}
+dialog.plan-sheet{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(540px,94vw);max-width:100%;max-height:88dvh;border:none;border-radius:22px;padding:0 20px 24px;background:#fff;color:#344556;overflow:auto;overscroll-behavior:contain;text-align:left;box-shadow:0 16px 80px #253a5330}
+.plan-sheet::backdrop{background:#14273d59}
+.plan-sheet header{display:flex;align-items:center;justify-content:space-between;position:sticky;z-index:1;top:0;background:white;padding:14px 0 12px;font-size:19px}
+.plan-sheet h3,.plan-sheet summary{margin:14px 0 6px;color:#344556;font-weight:700;font-size:16px}
+.plan-sheet summary{cursor:pointer;line-height:1.5;padding:10px 0}
+.plan-sheet details{border-top:1px solid #e6edf5;margin-top:12px}
+.plan-sheet p,.plan-sheet small,.plan-sheet #dayList{display:block;white-space:pre-line;font-size:13px;color:#566e80;line-height:1.65;margin:8px 0}
+.plan-sheet input#phrase{display:block;width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid #cbdce8;margin:8px 0}
+.plan-sheet button:hover,.plan-launch:hover,.plan-sheet button[aria-pressed=true]{background:#d8e9fb;color:#214365}
+.plan-sheet button,.plan-file{margin:3px 4px 3px 0}
+.plan-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.plan-week button{font-size:12px;padding:8px 0;margin:0;min-width:0;letter-spacing:-.4px}
+.plan-week b{display:block;font-size:17px;margin-top:4px}
+.plan-week button.heavy{color:#983a33;background:#ffebe8}
+.plan-week button[aria-pressed=true]{outline:2px solid #4c749b;outline-offset:-2px}
+.plan-row{display:flex;align-items:center;gap:5px;padding:7px 0;overflow-wrap:anywhere;border-bottom:1px solid #eef2f5}
+.plan-row span{flex:1;min-width:0}
+.plan-row button{flex:none;margin:0}
+.plan-row button:first-of-type{margin-left:auto}
+.plan-file{position:relative;display:inline-block;overflow:hidden;vertical-align:middle}
+.plan-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.plan-file:focus-within{outline:2px solid #527395}
+@media(max-width:760px){
+dialog.plan-sheet{width:100%;max-width:100vw;max-height:90dvh;inset:auto 0 0;margin:0;border-radius:20px 20px 0 0;padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+.plan-sheet button,.plan-launch{min-height:44px;touch-action:manipulation}
+.plan-row{font-size:14px}
+.plan-row button{padding:8px}
+body:has(.plan-sheet[open]){overflow:hidden}
+.modal-layer .modal,.mobile-editor{overscroll-behavior:contain;scroll-padding-block:64px 100px}
+.modal-layer .modal-footer{position:sticky;bottom:0;z-index:2;background:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap}
+.modal-layer input,.mobile-editor input,.mobile-editor textarea,.modal-layer textarea,.plan-sheet input{font-size:16px!important;scroll-margin-block:75px}
+.event-actions-dialog button,.mobile-editor button,.modal-layer button{min-height:44px;touch-action:manipulation}
+}
+
 </style>
 </head>
 
@@ -1814,8 +1850,8 @@ function initializeTouchPlanning(){
   if(!isMobileLayout()||event.touches.length!==1)return;
   // Only the dedicated, non-text grip starts a drag. Card-body swipes retain
   // native momentum scrolling; there is no delayed text long-press gesture.
-  const handle=event.target.closest('[data-touch-drag]');if(!handle)return;
-  const card=handle.closest?.('[data-event-card]')||event.target.closest('[data-event-card]');if(!card)return;
+  const handle=event.target.closest?.('[data-touch-drag]');if(!handle)return;
+  const card=handle.closest?.('[data-event-card]')||event.target.closest?.('[data-event-card]');if(!card)return;
   event.preventDefault();cleanupTouchDrag();
   const point=event.touches[0];card.draggable=false;
   touchDrag={eventId:card.dataset.eventCard,card,identifier:point.identifier,x:point.clientX,y:point.clientY,active:false,target:null,geometry:null};
@@ -1833,8 +1869,8 @@ function initializeTouchPlanning(){
   event.preventDefault();finishTouchDrag();
  },{passive:false});
  document.addEventListener('touchcancel',()=>finishTouchDrag(true),{passive:true});
- document.addEventListener('contextmenu',event=>{if(touchDrag?.active||isMobileLayout()&&event.target.closest('.event-card'))event.preventDefault();});
- document.addEventListener('selectstart',event=>{if(isMobileLayout()&&event.target.closest('.event-card'))event.preventDefault();});
+ document.addEventListener('contextmenu',event=>{if(touchDrag?.active||isMobileLayout()&&event.target.closest?.('.event-card'))event.preventDefault();});
+ document.addEventListener('selectstart',event=>{if(isMobileLayout()&&event.target.closest?.('.event-card'))event.preventDefault();});
  const dates=document.getElementById('dateStream');let extending=false;
  dates.addEventListener('scroll',()=>{
   if(!isMobileLayout()||extending)return;
@@ -1879,7 +1915,7 @@ function initializeDateHistory(){
   if(towardPast&&top<90)prependMobileDates();
  });
  dates.addEventListener('touchstart',event=>{
-  if(!isMobileLayout()||touchDrag?.active||event.touches.length!==1||event.target.closest('[data-touch-drag]')){historyPull=null;return;}
+  if(!isMobileLayout()||touchDrag?.active||event.touches.length!==1||event.target.closest?.('[data-touch-drag]')){historyPull=null;return;}
   const touch=event.touches[0];historyPull={id:touch.identifier,y:touch.clientY,startedAtTop:dates.scrollTop<=1};
  },{passive:true});
  dates.addEventListener('touchmove',event=>{
@@ -1909,7 +1945,7 @@ function openEventActions(eventId,trigger){
 }
 function initializeEventActions(){
  document.addEventListener('click',event=>{
-  const button=event.target.closest('[data-event-menu]');if(!button)return;
+  const button=event.target.closest?.('[data-event-menu]');if(!button)return;
   event.preventDefault();openEventActions(button.dataset.eventMenu,button);
  });
  document.getElementById('eventActionsClose').onclick=()=>closeEventActions();
@@ -1935,10 +1971,10 @@ function initializeMobileUI(){
  document.getElementById('mobileEditor').addEventListener('cancel',event=>{event.preventDefault();closeMobileEditor();});
  document.getElementById('mobileEditor').addEventListener('click',event=>{if(event.target===event.currentTarget){const rect=event.currentTarget.getBoundingClientRect();if(event.clientY<rect.top)closeMobileEditor();}});
  document.addEventListener('click',event=>{
-  const create=event.target.closest('[data-create-date]');if(create){createForDate(create.dataset.createDate);return;}
-  const action=event.target.closest('[data-mobile-action]');if(action){document.getElementById(action.dataset.mobileAction==='today'?'todayButton':'largeCalendarButton').click();return;}
-  const range=event.target.closest('[data-mobile-range]');if(range){jumpToDate(dateKey(addDays(dateFromKey(firstVisibleDateKey()),Number(range.dataset.mobileRange))),{smooth:false});return;}
-  document.querySelectorAll('.cloud-menu[open]').forEach(menu=>{if(!menu.contains(event.target)||event.target.closest('button,a'))menu.open=false;});
+  const create=event.target.closest?.('[data-create-date]');if(create){createForDate(create.dataset.createDate);return;}
+  const action=event.target.closest?.('[data-mobile-action]');if(action){document.getElementById(action.dataset.mobileAction==='today'?'todayButton':'largeCalendarButton').click();return;}
+  const range=event.target.closest?.('[data-mobile-range]');if(range){jumpToDate(dateKey(addDays(dateFromKey(firstVisibleDateKey()),Number(range.dataset.mobileRange))),{smooth:false});return;}
+  document.querySelectorAll('.cloud-menu[open]').forEach(menu=>{if(!menu.contains(event.target)||event.target.closest?.('button,a'))menu.open=false;});
  });
  const media=window.matchMedia?.('(max-width: 760px)');
  media?.addEventListener?.('change',()=>{
@@ -3120,7 +3156,7 @@ function jumpToDate(key, options = {}) {
         "dragstart",
         event => {
           const card =
-            event.target.closest(
+            event.target.closest?.(
               "[data-event-card]"
             );
 
@@ -3145,7 +3181,7 @@ function jumpToDate(key, options = {}) {
         "dragend",
         event => {
           const card =
-            event.target.closest(
+            event.target.closest?.(
               "[data-event-card]"
             );
 
@@ -3167,7 +3203,7 @@ function jumpToDate(key, options = {}) {
         "dragover",
         event => {
           const zone =
-            event.target.closest(
+            event.target.closest?.(
               ".drop-slot, #inboxList"
             );
 
@@ -3184,7 +3220,7 @@ function jumpToDate(key, options = {}) {
         "dragleave",
         event => {
           const zone =
-            event.target.closest(
+            event.target.closest?.(
               ".drop-slot, #inboxList"
             );
 
@@ -3209,7 +3245,7 @@ function jumpToDate(key, options = {}) {
           }
 
           const slot =
-            event.target.closest(
+            event.target.closest?.(
               ".drop-slot"
             );
 
@@ -3229,7 +3265,7 @@ function jumpToDate(key, options = {}) {
           }
 
           const inbox =
-            event.target.closest(
+            event.target.closest?.(
               "#inboxList"
             );
 
@@ -3237,7 +3273,7 @@ function jumpToDate(key, options = {}) {
             event.preventDefault();
 
             const targetCard =
-              event.target.closest(
+              event.target.closest?.(
                 "[data-event-card]"
               );
 
@@ -3424,7 +3460,7 @@ requestAnimationFrame(() => {
       "click",
       event => {
         const editButton =
-          event.target.closest(
+          event.target.closest?.(
             "[data-edit-event]"
           );
 
@@ -3436,7 +3472,7 @@ requestAnimationFrame(() => {
         }
 
         const deleteButton =
-          event.target.closest(
+          event.target.closest?.(
             "[data-delete-event]"
           );
 
@@ -3448,7 +3484,7 @@ requestAnimationFrame(() => {
         }
 
         const calendarDate =
-          event.target.closest(
+          event.target.closest?.(
             "[data-calendar-date]"
           );
 
@@ -3465,7 +3501,7 @@ requestAnimationFrame(() => {
         }
 
         const calendarStep =
-          event.target.closest(
+          event.target.closest?.(
             "[data-calendar-step]"
           );
 
@@ -3486,7 +3522,7 @@ requestAnimationFrame(() => {
         }
 
         const closeButton =
-          event.target.closest(
+          event.target.closest?.(
             "[data-close-modal]"
           );
 
@@ -3502,7 +3538,7 @@ requestAnimationFrame(() => {
       "change",
       event => {
         const checkbox =
-          event.target.closest(
+          event.target.closest?.(
             "[data-event-check]"
           );
 
@@ -3604,6 +3640,81 @@ requestAnimationFrame(() => {
       );
 
 
+if(document.getElementById('workbenchTitle')?.parentElement?.after){function plannerKit(kind,renderView,act){
+ const dialog=document.createElement('dialog');
+ dialog.className='plan-sheet';
+ const launch=document.createElement('button');
+ launch.type='button';launch.className='plan-launch';
+ launch.textContent=kind==='course'?'快速添加 · 本周截止':'今日专注 · 周计划';
+ const heading=document.getElementById('workbenchTitle');
+ heading.parentElement.after(launch);
+ document.body.append(dialog);
+ const quote=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const date=(delta=0,from=new Date())=>{const d=new Date(from);d.setDate(d.getDate()+delta);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+ const item=(label,action,id='')=>'<button type="button" data-do="'+action+'" data-row="'+quote(id)+'">'+quote(label)+'</button>';
+ const open=()=>{dialog.innerHTML='<header><strong>'+(kind==='course'?'课程计划':'每日计划')+'</strong>'+item('关闭','close')+'</header>'+renderView({date,item,quote});if(!dialog.open)dialog.showModal()};
+ launch.onclick=open;
+ const download=data=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=kind+'-'+date()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ const run=async(action,id,file)=>{try{if(action==='close')return dialog.close();let data;if(file){if(file.size>5000000)throw Error('文件过大');data=JSON.parse(await file.text())}
+ await act(action,id,{dialog,open,date,download,data})}catch(e){alert(e.message)}};
+ dialog.onclick=e=>{const b=e.target.closest('[data-do]');if(b)run(b.dataset.do,b.dataset.row)};
+ dialog.onchange=e=>{if(e.target.files?.length){run('read','',e.target.files[0]);e.target.value=''}};
+ return {open,date,launch};
+}
+function verifyPacket(p,kind){
+ if(p?.format!==kind||!Array.isArray(p.rows)||p.rows.length>10000||p.rows.some(t=>!t||typeof t.id!=='string'||!/^[\w-]{1,200}$/.test(t.id)||typeof t.done!=='boolean'||(kind==='course-v1'&&(typeof t.title!=='string'||typeof t.due!=='string')))||new Set(p.rows.map(t=>t.id)).size!==p.rows.length)throw Error('交换文件无效或含重复编号');
+ return p.rows
+}
+const fileLink='<label class="plan-file">导入联动文件<input type="file" accept=".json,application/json"></label>';
+
+const liveButton='';function connectCourse(){}
+function progressPacket(){return {format:'progress-v1',rows:state.events.filter(e=>e.courseLink&&(e.status==='done')!==e.syncedDone).map(e=>({id:e.courseLink,done:e.status==='done'}))}}
+function acceptCourses(p){
+ const rows=verifyPacket(p,'course-v1'),byId=new Map(state.events.filter(e=>e.courseLink).map(e=>[e.courseLink,e]));
+ const fresh=rows.filter(t=>!byId.has(t.id)&&!t.done);
+ if(!confirm('新增 '+fresh.length+' 项到待办池，更新已关联任务的标题、截止时间和完成状态。已排日期不变。继续？'))return;
+ for(const t of rows){
+  let e=byId.get(t.id);
+  if(!e){if(t.done)continue;e={id:'linked-'+t.id,courseLink:t.id,date:null,color:'#86A6C6',alertCount:0,notes:'',createdAt:new Date().toISOString()};if(getEvent(e.id))continue;state.events.push(e)}
+  e.title=t.title+(t.due?' · 截止 '+t.due.replace('T',' '):'');e.courseDue=t.due;
+  if(e.syncedDone===undefined||e.syncedDone===(e.status==='done')||t.done===(e.status==='done')){
+   e.status=t.done?'done':'todo';e.completedAt=t.done?e.completedAt||new Date().toISOString():null;e.syncedDone=t.done
+  }
+ }
+ renderAll();dailyPlan.open()
+}
+let focusDate=dateKey(new Date());
+const dailyPlan=plannerKit('daily',({date,item,quote})=>{
+ const today=date(),week=Array.from({length:7},(_,i)=>date(i)),previous=state.events.filter(e=>e.date&&e.date>=date(-6)&&e.date<=today);
+ const overdue=state.events.filter(e=>e.date&&e.date<today&&e.status!=='done').sort((a,b)=>a.date.localeCompare(b.date));
+ const row=e=>'<div class="plan-row"><span>'+quote(e.title)+'</span>'+item(e.status==='done'?'重开':'完成','toggle',e.id)+item('拆分','split',e.id)+'</div>';
+ return '<div class="plan-week">'+week.map((d,i)=>{const n=getDayCounts(d).todo;return '<button aria-pressed="'+(d===focusDate)+'" class="'+(n>=4?'heavy':'')+'" data-do="day" data-row="'+d+'">'+(i?d.slice(5):'今天')+'<b>'+n+'</b></button>'}).join('')+'</div><small>未完成数 · 4 项起标红</small><h3>'+focusDate+' · 专注清单</h3>'+
+ (getOrderedDayEvents(focusDate).filter(e=>e.status!=='done').map(row).join('')||'<p>当天任务已清空。</p>')+
+ '<details><summary>已完成</summary>'+getOrderedDayEvents(focusDate).filter(e=>e.status==='done').map(row).join('')+'</details>'+
+ '<details><summary>待办池 · '+getInboxEvents().length+'</summary>'+getInboxEvents().map(e=>row(e)+item('排到 '+focusDate,'place',e.id)).join('')+'</details>'+
+ '<details><summary>逾期未完成 · '+overdue.length+'</summary>'+overdue.map(e=>'<div class="plan-row"><span>'+quote(e.date+' '+e.title)+'</span>'+item('改到 '+focusDate,'place',e.id)+'</div>').join('')+'</details>'+
+ '<h3>近七天复盘</h3><p>按排期统计，已完成 '+previous.filter(e=>e.status==='done').length+' / '+previous.length+' 项，过去六天仍有 '+previous.filter(e=>e.date<today&&e.status!=='done').length+' 项未完成。</p>'+
+ '<h3>课程联动</h3>'+liveButton+fileLink+item('导出完成状态','send')+'<p>导入课程任务只更新关联记录，不移动排期。将进度文件交回课程待办即可更新完成状态。</p>'
+},(a,id,{open,dialog,download,data})=>{
+ if(a==='live')return connectCourse();
+ if(a==='send')return download(progressPacket());
+ if(a==='read')return acceptCourses(data);
+ if(a==='day'){focusDate=id;return open()}
+ const e=getEvent(id);if(!e)throw Error('记录已更新，请重新打开');
+ if(a==='toggle')toggleEvent(id,e.status!=='done');
+ if(a==='place'){if(e.date&&!confirm('把这条记录从 '+e.date+' 改到 '+focusDate+'？'))return;insertEventIntoDay(id,focusDate,getOrderedDayEvents(focusDate).length);renderAll()}
+ if(a==='split'){
+ const pieces=/(复习|考试|期末)/.test(e.title)?['梳理范围','分章回顾','练习与订正']:/(实验|报告|lab)/i.test(e.title)?['整理数据','绘图与分析','撰写与检查']:['明确要求','完成初稿','检查并提交'];
+ const answer=prompt('用分号分隔步骤。保留原任务，步骤加入待办池。',pieces.join('；'));if(!answer)return;
+ for(const part of answer.split(/[；;]/).map(v=>v.trim()).filter(Boolean).slice(0,20))state.events.push({id:'step-'+crypto.randomUUID(),title:e.title+' · '+part,date:null,status:'todo',notes:'',color:e.color,alertCount:0,createdAt:new Date().toISOString(),completedAt:null});
+ renderAll()
+ }
+ open()
+});
+dailyPlan.launch.onclick=()=>{focusDate=dateKey(new Date());dailyPlan.open()};
+
+
+}
 initializeMobileUI();initializeTouchPlanning();initializeDateHistory();initializeEventActions();
     document.getElementById("retrySave").addEventListener("click", () => {
       persistence.notice = "";
